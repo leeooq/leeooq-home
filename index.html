@@ -5,98 +5,385 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#101820">
 <title>JARVIS HOME</title>
+
+
 <style>
-:root{--bg:#101820;--panel:#1b2934;--tile:#223541;--line:#344957;--accent:#70d9cf;--muted:#9bb0bd;--white:#f2f7f8}
+:root{
+ --bg:#101820;--panel:#1b2934;--tile:#223541;
+ --line:#344957;--accent:#70d9cf;
+ --muted:#9bb0bd;--white:#f2f7f8;
+}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 50% -10%,#263d4a 0,#101820 48%);color:var(--white);font-family:Arial,Helvetica,sans-serif;min-height:100vh;padding:18px 16px 28px}
+body{
+ margin:0;
+ background:radial-gradient(circle at 50% -10%,#263d4a 0,#101820 48%);
+ color:var(--white);
+ font-family:Arial,Helvetica,sans-serif;
+ min-height:100vh;padding:18px 16px 28px
+}
 .wrap{max-width:760px;margin:auto}
-header{display:flex;align-items:center;justify-content:space-between;margin:5px 2px 18px}
+header{
+ display:flex;align-items:center;justify-content:space-between;
+ margin:5px 2px 18px
+}
 .kicker{font-size:11px;letter-spacing:3px;color:var(--accent);font-weight:bold}
-h1{font-size:23px;letter-spacing:2px;margin:5px 0 0;font-weight:700}
-.status{border:1px solid #3c5962;border-radius:20px;padding:7px 10px;color:var(--accent);font-size:10px;letter-spacing:1px}
-.hero{background:linear-gradient(135deg,#223541,#17242e);border:1px solid #344957;border-radius:20px;padding:19px;margin-bottom:17px;box-shadow:0 12px 30px #0005}
+h1{font-size:23px;letter-spacing:2px;margin:5px 0 0}
+.status{
+ border:1px solid #3c5962;border-radius:20px;
+ padding:7px 10px;color:var(--accent);font-size:10px;letter-spacing:1px
+}
+.hero{
+ background:linear-gradient(135deg,#223541,#17242e);
+ border:1px solid #344957;border-radius:20px;padding:19px;
+ margin-bottom:17px;box-shadow:0 12px 30px #0005
+}
 .time{font-size:52px;font-weight:300;letter-spacing:1px;font-variant-numeric:tabular-nums}
 .date{font-size:12px;letter-spacing:2px;color:var(--muted);margin-top:4px;text-transform:uppercase}
-.hero-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:13px;border-top:1px solid #3b505b}
+.hero-bottom{
+ display:flex;justify-content:space-between;align-items:center;
+ margin-top:18px;padding-top:13px;border-top:1px solid #3b505b
+}
 .online{font-size:11px;color:var(--accent);letter-spacing:1px}
 .local{font-size:11px;color:var(--muted)}
 .section{font-size:11px;letter-spacing:2px;color:var(--muted);margin:20px 3px 10px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.tile{min-height:112px;background:linear-gradient(145deg,#263c49,#1c2b35);border:1px solid #3a505c;border-radius:17px;padding:15px;text-decoration:none;color:var(--white);display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 5px 13px #0003}
+.tile{
+ min-height:112px;background:linear-gradient(145deg,#263c49,#1c2b35);
+ border:1px solid #3a505c;border-radius:17px;padding:15px;
+ text-decoration:none;color:var(--white);display:flex;
+ flex-direction:column;justify-content:space-between;box-shadow:0 5px 13px #0003
+}
 .tile:active{transform:scale(.98);background:#304957}
 .ico{font-size:23px;color:var(--accent);line-height:1}
 .tile strong{font-size:12px;letter-spacing:1px}
-.tile small{font-size:11px;color:var(--muted);margin-top:4px}
-.voicebox{margin-top:17px;background:#1b2934;border:1px solid #344957;border-radius:17px;padding:15px}
+.tile small{font-size:11px;color:var(--muted);margin-top:4px;display:block}
+
+
+.voicebox{
+ margin-top:17px;background:#1b2934;
+ border:1px solid #344957;border-radius:17px;padding:15px
+}
 .voicebox label{font-size:11px;letter-spacing:1.5px;color:var(--accent)}
-textarea{width:100%;margin-top:10px;background:#101b23;border:1px solid #405661;border-radius:10px;color:var(--white);padding:11px;font:14px Arial;resize:vertical;min-height:70px}
+.chat{
+ margin-top:12px;height:260px;overflow-y:auto;
+ background:#101b23;border:1px solid #344957;
+ border-radius:12px;padding:12px;
+ display:flex;flex-direction:column;gap:10px
+}
+.message{
+ padding:10px 12px;border-radius:12px;
+ font-size:13px;line-height:1.5;white-space:pre-wrap;
+ overflow-wrap:anywhere;max-width:90%
+}
+.user{align-self:flex-end;background:#294b50;border:1px solid #477b7a}
+.jarvis{align-self:flex-start;background:#223541;border:1px solid #3a505c}
+.message strong{
+ display:block;font-size:10px;letter-spacing:1px;
+ color:var(--accent);margin-bottom:4px
+}
+textarea{
+ width:100%;margin-top:10px;background:#101b23;
+ border:1px solid #405661;border-radius:10px;color:var(--white);
+ padding:11px;font:14px Arial;resize:vertical;min-height:65px
+}
 .actions{display:flex;gap:8px;margin-top:9px}
-button{border:1px solid #42616b;border-radius:10px;padding:11px 12px;background:#29414d;color:var(--white);font-weight:bold;font-size:12px;flex:1}
+button{
+ border:1px solid #42616b;border-radius:10px;padding:12px;
+ background:#29414d;color:var(--white);font-weight:bold;
+ font-size:12px;flex:1
+}
 button.primary{background:#70d9cf;color:#102129;border-color:#70d9cf}
+button:disabled{opacity:.45}
 button:active{opacity:.8}
 .note{font-size:10px;line-height:1.5;color:#8da2ae;margin:12px 3px}
+#turnstile-container{margin-top:14px;min-height:65px}
 footer{text-align:center;color:#718794;font-size:10px;letter-spacing:2px;margin-top:22px}
-@media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.time{font-size:62px}}
+@media(min-width:560px){
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .time{font-size:62px}
+}
 </style>
+
+
+<script>
+function onTurnstileLoad(){
+ const status=document.getElementById('voiceNote');
+ const send=document.getElementById('send');
+ if(!window.turnstile){
+  status.textContent='Verifica di sicurezza non disponibile.';
+  return;
+ }
+ window.jarvisWidget=turnstile.render('#turnstile-container',{
+  sitekey:'0x4AAAAAAHHf6kbKpxZ9yXLD',
+  callback:function(token){
+   window.jarvisToken=token;
+   status.textContent='Verifica completata. JARVIS è pronto.';
+   send.disabled=false;
+  },
+  'expired-callback':function(){
+   window.jarvisToken=null;
+   status.textContent='Verifica scaduta. Attendi una nuova verifica.';
+   send.disabled=true;
+  },
+  'error-callback':function(){
+   window.jarvisToken=null;
+   status.textContent='Errore nella verifica. Ricarica la pagina.';
+   send.disabled=true;
+  }
+ });
+}
+</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit" async defer></script>
 </head>
+
+
 <body>
 <div class="wrap">
+
+
 <header>
-  <div><div class="kicker">PERSONAL HOME ASSISTANT</div><h1>JARVIS HOME</h1></div>
-  <div class="status">● ONLINE</div>
+ <div>
+  <div class="kicker">PERSONAL HOME ASSISTANT</div>
+  <h1>JARVIS HOME</h1>
+ </div>
+ <div class="status">● ONLINE</div>
 </header>
+
+
 <section class="hero">
-  <div class="time" id="clock">--:--</div>
-  <div class="date" id="date">CARICAMENTO DATA</div>
-  <div class="hero-bottom"><span class="online">● SISTEMA PRONTO</span><span class="local">PANNELLO DOMESTICO</span></div>
+ <div class="time" id="clock">--:--</div>
+ <div class="date" id="date">CARICAMENTO DATA</div>
+ <div class="hero-bottom">
+  <span class="online">● SISTEMA PRONTO</span>
+  <span class="local">PANNELLO DOMESTICO</span>
+ </div>
 </section>
+
+
 <div class="section">ACCESSO RAPIDO</div>
 <div class="grid">
-  <a class="tile" href="https://chatgpt.com/" target="_blank" rel="noopener"><span class="ico">✧</span><div><strong>AI ASSISTANT</strong><small>Apri ChatGPT</small></div></a>
-  <a class="tile" href="https://gemini.google.com/" target="_blank" rel="noopener"><span class="ico">◇</span><div><strong>GEMINI</strong><small>Secondo assistente AI</small></div></a>
-  <a class="tile" href="https://www.google.com/search?q=meteo+oggi" target="_blank" rel="noopener"><span class="ico">☼</span><div><strong>METEO</strong><small>Previsioni locali</small></div></a>
-  <a class="tile" href="https://calendar.google.com/" target="_blank" rel="noopener"><span class="ico">▦</span><div><strong>AGENDA</strong><small>Google Calendar</small></div></a>
-  <a class="tile" href="https://keep.google.com/" target="_blank" rel="noopener"><span class="ico">▤</span><div><strong>NOTE & LISTE</strong><small>Google Keep</small></div></a>
-  <a class="tile" href="https://www.google.com/search?q=calcolatrice" target="_blank" rel="noopener"><span class="ico">＋</span><div><strong>UTILITIES</strong><small>Calcolatrice e strumenti</small></div></a>
+ <a class="tile" href="https://chatgpt.com/" target="_blank" rel="noopener">
+  <span class="ico">✧</span><div><strong>AI ASSISTANT</strong><small>Apri ChatGPT</small></div>
+ </a>
+ <a class="tile" href="https://gemini.google.com/" target="_blank" rel="noopener">
+  <span class="ico">◇</span><div><strong>GEMINI</strong><small>Secondo assistente AI</small></div>
+ </a>
+ <a class="tile" href="https://www.google.com/search?q=meteo+oggi" target="_blank" rel="noopener">
+  <span class="ico">☼</span><div><strong>METEO</strong><small>Previsioni locali</small></div>
+ </a>
+ <a class="tile" href="https://calendar.google.com/" target="_blank" rel="noopener">
+  <span class="ico">▦</span><div><strong>AGENDA</strong><small>Google Calendar</small></div>
+ </a>
+ <a class="tile" href="https://keep.google.com/" target="_blank" rel="noopener">
+  <span class="ico">▤</span><div><strong>NOTE & LISTE</strong><small>Google Keep</small></div>
+ </a>
+ <a class="tile" href="https://www.google.com/search?q=calcolatrice" target="_blank" rel="noopener">
+  <span class="ico">＋</span><div><strong>UTILITIES</strong><small>Calcolatrice e strumenti</small></div>
+ </a>
 </div>
+
+
 <section class="voicebox">
-  <label for="spoken">✦ APPUNTI VOCALI — DETTATURA</label>
-  <textarea id="spoken" placeholder="La tua dettatura apparirà qui. Puoi anche scrivere una domanda..."></textarea>
-  <div class="actions">
-    <button id="mic">🎙 PARLA</button>
-    <button class="primary" id="copy">COPIA TESTO</button>
+ <label>✦ JARVIS — INTERFACCIA DI CONVERSAZIONE</label>
+
+
+ <div class="chat" id="chat">
+  <div class="message jarvis">
+   <strong>JARVIS</strong>
+   Buongiorno. Sono JARVIS, il tuo assistente domestico. Sono pronto ad ascoltarti.
   </div>
-  <div class="note" id="voiceNote">La dettatura dipende dal supporto del browser e dalla connessione. Il testo copiato potrà essere incollato in ChatGPT o Gemini.</div>
+ </div>
+
+
+ <textarea id="spoken" placeholder="Scrivi qui il tuo messaggio a JARVIS..."></textarea>
+
+
+ <div class="actions">
+  <button id="mic">🎙 PARLA</button>
+  <button class="primary" id="send" disabled>INVIA A JARVIS</button>
+ </div>
+
+
+ <div id="turnstile-container"></div>
+
+
+ <div class="note" id="voiceNote">
+  In attesa della verifica di sicurezza...
+ </div>
 </section>
+
+
 <div class="section">IN ARRIVO</div>
 <div class="grid">
-  <div class="tile"><span class="ico">⌂</span><div><strong>SMART HOME</strong><small>Integrazioni domotiche future</small></div></div>
-  <div class="tile"><span class="ico">◷</span><div><strong>TIMER</strong><small>Prossima funzione da aggiungere</small></div></div>
+ <div class="tile">
+  <span class="ico">⌂</span>
+  <div><strong>SMART HOME</strong><small>Integrazioni domotiche future</small></div>
+ </div>
+ <div class="tile">
+  <span class="ico">◷</span>
+  <div><strong>TIMER</strong><small>Prossima funzione da aggiungere</small></div>
+ </div>
 </div>
-<footer>JARVIS HOME · VERSIONE 0.1</footer>
+
+
+<footer>JARVIS HOME · VERSIONE 0.2</footer>
 </div>
+
+
 <script>
 function tick(){
  const n=new Date();
- document.getElementById('clock').textContent=n.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
- document.getElementById('date').textContent=n.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ document.getElementById('clock').textContent=
+  n.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+ document.getElementById('date').textContent=
+  n.toLocaleDateString('it-IT',{
+   weekday:'long',day:'numeric',month:'long',year:'numeric'
+  });
 }
-tick();setInterval(tick,1000);
-const mic=document.getElementById('mic'), box=document.getElementById('spoken'), note=document.getElementById('voiceNote');
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(SR){
- const rec=new SR();rec.lang='it-IT';rec.interimResults=false;rec.maxAlternatives=1;
- mic.addEventListener('click',()=>{try{note.textContent='Ti ascolto…';rec.start();}catch(e){note.textContent='Microfono già attivo o non disponibile. Riprova tra poco.';}});
- rec.onresult=e=>{box.value+=(box.value?' ':'')+e.results[0][0].transcript;note.textContent='Dettatura completata. Puoi copiare il testo.';};
- rec.onerror=e=>{note.textContent='Dettatura non disponibile ('+e.error+'). Puoi digitare il testo manualmente.';};
- rec.onend=()=>{if(note.textContent==='Ti ascolto…')note.textContent='Dettatura terminata.';};
-}else{mic.addEventListener('click',()=>note.textContent='Questo browser non supporta la dettatura integrata. Puoi digitare il testo manualmente.');}
-document.getElementById('copy').addEventListener('click',()=>{
- if(!box.value.trim()){note.textContent='Prima scrivi o detta qualcosa.';return;}
- if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(box.value).then(()=>note.textContent='Testo copiato. Apri ChatGPT e incollalo.').catch(()=>fallback());}
- else fallback();
- function fallback(){box.focus();box.select();note.textContent='Testo selezionato: tieni premuto e scegli Copia.';}
+tick();
+setInterval(tick,1000);
+
+
+const box=document.getElementById('spoken');
+const note=document.getElementById('voiceNote');
+const chat=document.getElementById('chat');
+const send=document.getElementById('send');
+const mic=document.getElementById('mic');
+
+
+function addMessage(who,message){
+ const div=document.createElement('div');
+ div.className='message '+(who==='TU'?'user':'jarvis');
+ const name=document.createElement('strong');
+ name.textContent=who;
+ const content=document.createElement('span');
+ content.textContent=message;
+ div.appendChild(name);
+ div.appendChild(content);
+ chat.appendChild(div);
+ chat.scrollTop=chat.scrollHeight;
+}
+
+
+async function sendMessage(){
+ const message=box.value.trim();
+
+
+ if(!message){
+  note.textContent='Scrivi prima una domanda.';
+  return;
+ }
+ if(!window.jarvisToken){
+  note.textContent='Attendi il completamento della verifica di sicurezza.';
+  return;
+ }
+
+
+ const token=window.jarvisToken;
+ window.jarvisToken=null;
+ send.disabled=true;
+ box.value='';
+ addMessage('TU',message);
+ note.textContent='JARVIS sta elaborando la risposta...';
+
+
+ try{
+  const response=await fetch(
+   'https://jarvis-brain.bellarraga.workers.dev',
+   {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+     message:message,
+     turnstileToken:token
+    })
+   }
+  );
+
+
+  const data=await response.json();
+
+
+  if(!response.ok){
+   throw new Error(data.error||data.message||'Errore del servizio');
+  }
+
+
+  const reply=data.reply||data.response||data.text;
+
+
+  if(!reply){
+   throw new Error('Il server non ha restituito una risposta riconoscibile.');
+  }
+
+
+  addMessage('JARVIS',reply);
+  note.textContent='Risposta ricevuta. Puoi continuare a parlare con JARVIS.';
+
+
+ }catch(error){
+  addMessage('JARVIS','Mi dispiace, non riesco a completare la richiesta. '+error.message);
+  note.textContent='Connessione non riuscita. Riprova tra poco.';
+ }finally{
+  if(window.turnstile&&window.jarvisWidget!==undefined){
+   turnstile.reset(window.jarvisWidget);
+  }
+ }
+}
+
+
+send.addEventListener('click',sendMessage);
+
+
+box.addEventListener('keydown',function(e){
+ if(e.key==='Enter'&&!e.shiftKey){
+  e.preventDefault();
+  sendMessage();
+ }
 });
+
+
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+
+
+if(SR){
+ const rec=new SR();
+ rec.lang='it-IT';
+ rec.interimResults=false;
+ rec.maxAlternatives=1;
+
+
+ mic.addEventListener('click',function(){
+  try{
+   note.textContent='Ti ascolto...';
+   rec.start();
+  }catch(e){
+   note.textContent='Microfono già attivo o non disponibile. Riprova.';
+  }
+ });
+
+
+ rec.onresult=function(e){
+  box.value+=(box.value?' ':'')+e.results[0][0].transcript;
+  note.textContent='Dettatura completata. Premi INVIA A JARVIS.';
+ };
+
+
+ rec.onerror=function(e){
+  note.textContent='Microfono non disponibile ('+e.error+'). Puoi scrivere.';
+ };
+
+
+ rec.onend=function(){
+  if(note.textContent==='Ti ascolto...'){
+   note.textContent='Dettatura terminata.';
+  }
+ };
+}else{
+ mic.addEventListener('click',function(){
+  note.textContent='Questo browser non supporta la dettatura. Puoi scrivere.';
+ });
+}
 </script>
 </body>
 </html>
