@@ -305,8 +305,19 @@ async function sendMessage(){
 
 
   if(!response.ok){
-   throw new Error(data.error||data.message||'Errore del servizio');
+  let detail = '';
+
+
+  if(data.diagnostic){
+    detail = ' | Gemini: ' + data.diagnostic.gemini +
+             ' | Turnstile: ' + data.diagnostic.turnstile;
   }
+
+
+  throw new Error(
+    (data.error || data.message || 'Errore del servizio') + detail
+  );
+}
 
 
   const reply=data.reply||data.response||data.text;
