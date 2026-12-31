@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#101820">
-<title>JARVIS HOME</title>
+<title>CASSANDRO HOME</title>
 
 
 <style>
 :root{
  --bg:#101820;--panel:#1b2934;--tile:#223541;
- --line:#344957;--accent:#70d9cf;£
+ --line:#344957;--accent:#70d9cf;
  --muted:#9bb0bd;--white:#f2f7f8;
 }
 *{box-sizing:border-box}
@@ -117,7 +117,7 @@ function onTurnstileLoad(){
   sitekey:'0x4AAAAAAHHf6kbKpxZ9yXLD',
   callback:function(token){
    window.jarvisToken=token;
-   status.textContent='Verifica completata. JARVIS è pronto.';
+   status.textContent='Verifica completata. CASSANDRO è pronto.';
    send.disabled=false;
   },
   'expired-callback':function(){
@@ -133,7 +133,6 @@ function onTurnstileLoad(){
  });
 }
 </script>
- 
 </head>
 
 
@@ -144,7 +143,7 @@ function onTurnstileLoad(){
 <header>
  <div>
   <div class="kicker">PERSONAL HOME ASSISTANT</div>
-  <h1>JARVIS HOME</h1>
+  <h1>CASSANDRO HOME</h1>
  </div>
  <div class="status">● ONLINE</div>
 </header>
@@ -175,7 +174,7 @@ function onTurnstileLoad(){
   <span class="ico">▦</span><div><strong>AGENDA</strong><small>Google Calendar</small></div>
  </a>
  <a class="tile" href="https://keep.google.com/" target="_blank" rel="noopener">
-  <span class="ico">▤</span><div><strong>NOTE & LISTE</strong><small>Google Keep</small></div>
+  <span class="ico">▤</span><div><strong>NOTE &amp; LISTE</strong><small>Google Keep</small></div>
  </a>
  <a class="tile" href="https://www.google.com/search?q=calcolatrice" target="_blank" rel="noopener">
   <span class="ico">＋</span><div><strong>UTILITIES</strong><small>Calcolatrice e strumenti</small></div>
@@ -184,23 +183,23 @@ function onTurnstileLoad(){
 
 
 <section class="voicebox">
- <label>✦ JARVIS — INTERFACCIA DI CONVERSAZIONE</label>
+ <label>✦ CASSANDRO — INTERFACCIA DI CONVERSAZIONE</label>
 
 
  <div class="chat" id="chat">
   <div class="message jarvis">
-   <strong>JARVIS</strong>
-   Buongiorno. Sono JARVIS, il tuo assistente domestico. Sono pronto ad ascoltarti.
+   <strong>CASSANDRO</strong>
+   Buongiorno. Sono CASSANDRO, il tuo assistente domestico. Sono pronto ad ascoltarti.
   </div>
  </div>
 
 
- <textarea id="spoken" placeholder="Scrivi qui il tuo messaggio a JARVIS..."></textarea>
+ <textarea id="spoken" placeholder="Scrivi qui il tuo messaggio a CASSANDRO..."></textarea>
 
 
  <div class="actions">
   <button id="mic">🎙 PARLA</button>
-  <button class="primary" id="send" disabled>INVIA A JARVIS</button>
+  <button class="primary" id="send" disabled>INVIA A CASSANDRO</button>
  </div>
 
 
@@ -226,7 +225,7 @@ function onTurnstileLoad(){
 </div>
 
 
-<footer>JARVIS HOME · VERSIONE 0.2</footer>
+<footer>CASSANDRO HOME · VERSIONE 0.2</footer>
 </div>
 
 
@@ -284,7 +283,7 @@ async function sendMessage(){
  send.disabled=true;
  box.value='';
  addMessage('TU',message);
- note.textContent='JARVIS sta elaborando la risposta...';
+ note.textContent='CASSANDRO sta elaborando la risposta...';
 
 
  try{
@@ -305,19 +304,19 @@ async function sendMessage(){
 
 
   if(!response.ok){
-  let detail = '';
+   let detail = '';
 
 
-  if(data.diagnostic){
+   if(data.diagnostic){
     detail = ' | Gemini: ' + data.diagnostic.gemini +
              ' | Turnstile: ' + data.diagnostic.turnstile;
-  }
+   }
 
 
-  throw new Error(
+   throw new Error(
     (data.error || data.message || 'Errore del servizio') + detail
-  );
-}
+   );
+  }
 
 
   const reply=data.reply||data.response||data.text;
@@ -328,15 +327,15 @@ async function sendMessage(){
   }
 
 
-  addMessage('JARVIS',reply);
-  note.textContent='Risposta ricevuta. Puoi continuare a parlare con JARVIS.';
+  addMessage('CASSANDRO',reply);
+  note.textContent='Risposta ricevuta. Puoi continuare a parlare con CASSANDRO.';
 
 
  }catch(error){
-  addMessage('JARVIS','Mi dispiace, non riesco a completare la richiesta. '+error.message);
+  addMessage('CASSANDRO','Mi dispiace, non riesco a completare la richiesta. '+error.message);
   note.textContent='Connessione non riuscita. Riprova tra poco.';
  }finally{
-  if(window.turnstile&&window.jarvisWidget!==undefined){
+  if(window.turnstile && window.jarvisWidget!==undefined){
    turnstile.reset(window.jarvisWidget);
   }
  }
@@ -376,7 +375,7 @@ if(SR){
 
  rec.onresult=function(e){
   box.value+=(box.value?' ':'')+e.results[0][0].transcript;
-  note.textContent='Dettatura completata. Premi INVIA A JARVIS.';
+  note.textContent='Dettatura completata. Premi INVIA A CASSANDRO.';
  };
 
 
@@ -396,6 +395,8 @@ if(SR){
  });
 }
 </script>
+
+
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit" async defer></script>
 </body>
 </html>
